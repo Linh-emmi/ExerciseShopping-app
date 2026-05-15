@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="regist">
+
+    <div class="card mb-4">
+
+        <!-- TITLE -->
+        <div class="card-header bg-primary text-white">
+            買うもの登録
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/add}" method="post">
+
+                <!-- LABEL -->
+                <div class="row fw-bold mb-2">
+                    <div class="col-4">商品</div>
+                    <div class="col-4">個数</div>
+                    <div class="col-4">店名</div>
+                </div>
+
+                <!-- INPUT -->
+                <div class="row mb-3">
+
+                    <div class="col-4">
+                        <input type="text" name="itemName" class="form-control" required>
+                    </div>
+
+                    <div class="col-4">
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+
+                    <div class="col-4">
+                        <input type="text" name="storeName" class="form-control">
+                    </div>
+
+                </div>
+
+                <!-- BUTTON (tách riêng) -->
+                <div class="text-end">
+
+                    <button type="submit" class="btn btn-primary">
+                        登録
+                    </button>
+
+                    <button type="reset" class="btn btn-secondary">
+                        クリア
+                    </button>
+                                       
+                </div>
+
+                <!-- hidden -->
+                <input type="hidden" name="purchased" value="false">
+                <input type="hidden" name="category" value="">
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:fragment="list">
+
+    <!-- 初期表示では非表示 -->
+    <div th:if="${items != null}">
+
+        <table class="table table-bordered text-center align-middle mt-4">
+
+            <thead class="table-light">
+                <tr>
+                    <th>商品</th>
+                    <th>必要個数</th>
+                    <th>店名</th>
+                    <th>購入個数</th>
+                    <th>購入済み</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="item : ${items}">
+
+                    <!-- 商品名 -->
+                    <td th:text="${item.itemName}"></td>
+
+                    <!-- 必要個数 -->
+                    <td th:text="${item.title}"></td>
+
+                    <!-- 店名 -->
+                    <td th:text="${item.storeName}"></td>
+
+                    <!-- 購入個数 -->
+                    <td>
+
+                        <form th:action="@{/updateQuantity}"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   th:value="${item.id}"/>
+                                   
+                            <input type="hidden"
+           						   name="storeName"
+           						   th:value="${selectedStore}"/>
+                          
+                            <input type="text"
+       								name="quantity"
+       								class="form-control text-center"
+       								th:value="${item.purchasedQuantity != null ? item.purchasedQuantity : 0}"
+       								onchange="this.form.submit()">
+
+                        </form>
+
+                    </td>
+
+                    <!-- 購入済み -->
+                    <td>
+
+                        <form th:action="@{/updatePurchased}"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   th:value="${item.id}"/>
+                                                             
+                             <input type="checkbox"
+       								th:checked="${item.purchased}"
+       								disabled />
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

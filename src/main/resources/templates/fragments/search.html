@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:fragment="search">
+
+    <div class="card mb-4">
+
+        <!-- TITLE -->
+        <div class="card-header bg-success text-white">
+            検索条件
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/search}"
+                  method="post">
+
+                <!-- LABEL -->
+                <div class="row fw-bold mb-2">
+
+                    <div class="col-4">
+                        店名
+                    </div>
+
+                    <div class="col-4">
+                    </div>
+
+                </div>
+
+                <!-- INPUT -->
+                <div class="row align-items-center mb-3">
+
+                    <!-- 店名 -->
+                    <div class="col-4">
+
+                        <select name="storeName"
+                                class="form-select">
+
+                            <option value="">
+                                --全店舗--
+                            </option>
+
+                            <option th:each="s : ${storeList}"
+                                    th:value="${s}"
+                                    th:text="${s}"
+                                    th:selected="${s == selectedStore}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- 未購入 -->
+                    <div class="col-4">
+
+                        <label>                            
+                            <input type="checkbox"
+       								name="onlyUnpurchased"
+       								value="true"
+       								th:checked="${onlyUnpurchased}">
+
+                            未購入のみ表示
+
+                        </label>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="col-4 text-end">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            検索
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

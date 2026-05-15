@@ -1,0 +1,20 @@
+.panel {
+    border: 2px solid #333;
+    padding: 20px;
+    border-radius: 8px;
+    background: #fff;
+    margin-bottom: 20px;
+    width: 100%;              /* thêm dòng này */
+    box-sizing: border-box;
+}
+
+.panel-title {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.panel-box {
+    max-width: 900px;
+    margin: 0 auto;
+}
